@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Finder</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f5f5f7;
+    }
+    h1 { margin-bottom: 8px; }
+    #search {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: white;
+      padding: 16px;
+      margin-top: 12px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .card h2 { margin: 0 0 4px; font-size: 18px; }
+    .card p  { margin: 0; color: #555; }
+    #empty { color: #888; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <h1>Workshop Finder</h1>
+  <input id="search" type="text" placeholder="Search workshops...">
+
+  <div id="list"></div>
+  <p id="empty" hidden>No workshops found.</p>
+
+  <script>
+    // 1. ДАННЫЕ (mock data): список воркшопов
+    const workshops = [
+      { name: "Figma",  description: "Design UI screens and prototypes" },
+      { name: "React",  description: "Build interactive web interfaces" },
+      { name: "Git",    description: "Track code changes and work in a team" },
+      { name: "Python", description: "Programming basics for data and automation" }
+    ];
+
+    // 2. Находим элементы на странице
+    const searchInput = document.getElementById("search");
+    const list = document.getElementById("list");
+    const emptyText = document.getElementById("empty");
+
+    // 3. Функция: рисует карточки для переданного массива
+    function render(items) {
+      list.innerHTML = "";                       // очищаем старые карточки
+      for (const w of items) {
+        list.innerHTML += `
+          <div class="card">
+            <h2>${w.name}</h2>
+            <p>${w.description}</p>
+          </div>`;
+      }
+      emptyText.hidden = items.length > 0;       // "ничего не найдено", если пусто
+    }
+
+    // 4. Фильтр: срабатывает на КАЖДОЕ нажатие клавиши (событие "input")
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = workshops.filter(w =>
+        w.name.toLowerCase().includes(query)     // "re" найдёт "React"
+      );
+      render(filtered);
+    });
+
+    // 5. При открытии страницы показываем все воркшопы
+    render(workshops);
+  </script>
+
+</body>
+</html>
